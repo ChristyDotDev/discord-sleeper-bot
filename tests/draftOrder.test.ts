@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { buildPicks, draftFormat, rankSlots } from "../src/draftOrder.js";
+import { firstRoundOwners, isAuction, rankSlots } from "../src/draftOrder.js";
 import { league, roster, season } from "./helpers.js";
 
 const slotOrder = (...args: Parameters<typeof rankSlots>) => rankSlots(...args).map((slot) => slot.rosterId);
@@ -18,11 +18,6 @@ describe("reference league", () => {
       .map(([user]) => rosterOf.get(user));
     expect(actual).toHaveLength(10);
     expect(slotOrder(league, rosters, bracket)).toEqual(actual);
-  });
-
-  test("uses the league's own draft settings", () => {
-    const { league, drafts } = season("2026");
-    expect(draftFormat(league, drafts, "2027")).toEqual({ type: "linear", rounds: 4, reversalRound: 0 });
   });
 });
 
@@ -78,44 +73,18 @@ test("gaps compare neighbours, and restart at each stage", () => {
   expect(slots.map(({ rosterId, gap }) => [rosterId, gap])).toEqual([[1, null], [2, 120], [3, null], [4, null]]);
 });
 
-describe("draftFormat", () => {
-  const draft = (year: string, type: string, rounds: number, reversal_round = 0) => ({
-    season: year, status: "complete", type, settings: { rounds, reversal_round },
-  });
-
-  test("prefers the next draft over the last one", () => {
-    const drafts = [draft("2026", "linear", 2), draft("2027", "snake", 5, 3)];
-    expect(draftFormat(league(), drafts, "2027")).toEqual({ type: "snake", rounds: 5, reversalRound: 3 });
-  });
-
-  test("does not copy a dynasty startup draft", () => {
-    expect(draftFormat(league(), [draft("2026", "snake", 25)], "2027")).toEqual({ type: "linear", rounds: 2, reversalRound: 0 });
-  });
+test("spots an auction from the next draft, or else the latest", () => {
+  const draft = (year: string, type: string) => ({ season: year, status: "complete", type });
+  expect(isAuction([draft("2025", "linear"), draft("2026", "auction")], "2027")).toBe(true);
+  expect(isAuction([draft("2026", "auction"), draft("2027", "linear")], "2027")).toBe(false);
+  expect(isAuction([], "2027")).toBe(false);
 });
 
-describe("buildPicks", () => {
-  const originals = (picks: ReturnType<typeof buildPicks>, round: number) =>
-    picks.filter((pick) => pick.round === round).map((pick) => pick.originalId);
-
-  test("linear repeats the order and snake flips it", () => {
-    const linear = buildPicks([1, 2, 3], { type: "linear", rounds: 2, reversalRound: 0 }, [], "2027");
-    expect(originals(linear, 2)).toEqual([1, 2, 3]);
-    const snake = buildPicks([1, 2, 3], { type: "snake", rounds: 3, reversalRound: 0 }, [], "2027");
-    expect([originals(snake, 2), originals(snake, 3)]).toEqual([[3, 2, 1], [1, 2, 3]]);
-  });
-
-  test("third round reversal", () => {
-    const picks = buildPicks([1, 2], { type: "snake", rounds: 4, reversalRound: 3 }, [], "2027");
-    expect([1, 2, 3, 4].map((round) => originals(picks, round))).toEqual([[1, 2], [2, 1], [2, 1], [1, 2]]);
-  });
-
-  test("applies trades for the right season and round only", () => {
-    const traded = [
-      { season: "2027", round: 1, roster_id: 1, owner_id: 2 },
-      { season: "2028", round: 2, roster_id: 1, owner_id: 2 },
-      { season: "2027", round: 2, roster_id: 2, owner_id: 2 },
-    ];
-    const picks = buildPicks([1, 2], { type: "linear", rounds: 2, reversalRound: 0 }, traded, "2027");
-    expect(picks.map((pick) => pick.ownerId)).toEqual([2, 2, 1, 2]);
-  });
+test("applies trades for the right season and round only", () => {
+  const traded = [
+    { season: "2027", round: 1, roster_id: 1, owner_id: 2 },
+    { season: "2028", round: 1, roster_id: 3, owner_id: 2 },
+    { season: "2027", round: 2, roster_id: 4, owner_id: 2 },
+  ];
+  expect([...firstRoundOwners(traded, "2027")]).toEqual([[1, 2]]);
 });

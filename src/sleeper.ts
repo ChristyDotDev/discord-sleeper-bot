@@ -11,7 +11,6 @@ export interface League {
     type?: number;
     playoff_teams?: number;
     playoff_week_start?: number;
-    draft_rounds?: number;
     divisions?: number;
     last_scored_leg?: number;
   };
@@ -54,7 +53,6 @@ export interface Draft {
   season: string;
   status: string;
   type: string;
-  settings: { rounds?: number; reversal_round?: number };
 }
 
 export interface TradedPick {

@@ -68,8 +68,8 @@ and nothing that lists or searches across guilds.
 3. Give each team a stage: 0 if it missed the playoffs; the round it lost in; or last if it is still
    alive or champion. Ignore placement games (`p` other than 1).
 4. Sort by stage, Max PF, points for, then roster number.
-5. Expand into rounds using the draft `type`, `rounds` and `reversal_round`.
-6. Apply `traded_picks` for the target season, matching on round and original `roster_id`.
+5. Keep the first round only.
+6. Apply `traded_picks` for the target season, matching on round 1 and original `roster_id`.
 
 The bracket is used only once the regular season is over or Sleeper has already seeded it. Until every
 playoff round is decided, the reply is labelled as a projection.
@@ -94,7 +94,7 @@ README.md                  Setup and invite steps
 ## Testing
 
 - **Draft order**: fixtures from the reference league's 2023 to 2025 seasons must reproduce its actual
-  2024 to 2026 draft orders. Also cover snake, traded-back picks, ties and an unfinished bracket.
+  2024 to 2026 draft orders. Also cover traded picks, ties and an unfinished bracket.
 - **Donuts**: a zero, a negative, an empty slot, a bye, a team with no matchup and a week in progress.
 - **Guild isolation**: real SQL against in-memory Postgres (PGlite). Two guilds link different leagues,
   and each only ever sees its own.

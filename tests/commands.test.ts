@@ -35,22 +35,21 @@ test("a league linked in one guild is never used in another", async () => {
     expect(await run(deps, command, "guild-b")).toContain("No league is linked");
   }
   await run(deps, "link-league", "guild-b", "2024");
-  expect(await run(deps, "tankathon", "guild-a")).toContain("2027 draft order");
-  expect(await run(deps, "tankathon", "guild-b")).toContain("2025 draft order");
+  expect(await run(deps, "tankathon", "guild-a")).toContain("2027 first round");
+  expect(await run(deps, "tankathon", "guild-b")).toContain("2025 first round");
 });
 
-test("/tankathon shows every pick, with original owners in brackets", async () => {
+test("/tankathon shows the first round, with original owners in brackets", async () => {
   const deps = await setup();
   await run(deps, "link-league", "guild-a", "2026");
   const text = await run(deps, "tankathon");
   const picks = text.split("\n").filter((line) => /^`\d\.\d\d`/.test(line));
-  expect(picks).toHaveLength(40);
-  const moved = season("2026").tradedPicks.filter((p) => p.season === "2027" && p.roster_id !== p.owner_id);
+  expect(picks).toHaveLength(10);
+  const moved = season("2026").tradedPicks.filter((p) => p.season === "2027" && p.round === 1 && p.roster_id !== p.owner_id);
   expect(moved.length).toBeGreaterThan(0);
   expect(picks.filter((line) => line.includes("(Manager"))).toHaveLength(moved.length);
   expect(text).toContain("Projection");
-  // Max PF and gaps appear in round 1 only. The first team in each stage has no gap.
-  expect(picks.filter((line) => / · \d+\.\d\d/.test(line)).map((line) => line.slice(1, 2))).toEqual(Array(10).fill("1"));
+  // The first team in each stage has no gap.
   expect(picks[0]).toMatch(/ · 1502\.74$/);
   expect(picks[1]).toMatch(/ · 1514\.30 · \+11\.56$/);
   expect(picks[4]).toMatch(/ · 1795\.84$/);
@@ -66,7 +65,7 @@ test("/tankathon uses last season when this season has not drafted", async () =>
   });
   await run(deps, "link-league", "guild-a", "2026");
   const text = await run(deps, "tankathon");
-  expect(text).toContain("2026 draft order");
+  expect(text).toContain("2026 first round");
   expect(text).not.toContain("Projection");
 });
 

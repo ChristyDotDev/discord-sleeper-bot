@@ -34,7 +34,7 @@ export function league(overrides: Partial<League> = {}): League {
     season: "2026",
     status: "complete",
     previous_league_id: null,
-    settings: { type: 2, playoff_teams: 2, playoff_week_start: 15, draft_rounds: 2, last_scored_leg: 17 },
+    settings: { type: 2, playoff_teams: 2, playoff_week_start: 15, last_scored_leg: 17 },
     ...overrides,
   };
 }

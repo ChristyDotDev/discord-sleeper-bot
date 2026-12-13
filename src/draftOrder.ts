@@ -1,27 +1,11 @@
 import type { BracketMatch, Draft, League, Roster, TradedPick } from "./sleeper.js";
 
-export interface Pick {
-  round: number;
-  /** Position within the round, starting at 1. */
-  position: number;
-  ownerId: number;
-  originalId: number;
-}
-
 export interface Slot {
   rosterId: number;
   maxPf: number;
   /** Max PF above the team one slot earlier, or null for the first team in each stage. */
   gap: number | null;
 }
-
-export interface DraftFormat {
-  type: string;
-  rounds: number;
-  reversalRound: number;
-}
-
-const DYNASTY = 2;
 
 export function maxPoints(roster: Roster): number {
   return (roster.settings.ppts ?? 0) + (roster.settings.ppts_decimal ?? 0) / 100;
@@ -84,39 +68,15 @@ export function rankSlots(league: League, rosters: Roster[], bracket: BracketMat
   });
 }
 
-/** Uses the next draft's own settings if it exists, otherwise the latest draft's. */
-export function draftFormat(league: League, drafts: Draft[], targetSeason: string): DraftFormat {
-  const next = drafts.find((draft) => draft.season === targetSeason);
-  const draft = next ?? [...drafts].sort((a, b) => Number(b.season) - Number(a.season))[0];
-  const format = {
-    type: draft?.type ?? "linear",
-    rounds: draft?.settings.rounds ?? league.settings.draft_rounds ?? 0,
-    reversalRound: draft?.settings.reversal_round ?? 0,
-  };
-  // A dynasty startup draft is long and usually snake, and says nothing about the rookie drafts after it.
-  const rookieRounds = league.settings.draft_rounds;
-  if (!next && league.settings.type === DYNASTY && rookieRounds && rookieRounds !== format.rounds) {
-    return { type: "linear", rounds: rookieRounds, reversalRound: 0 };
-  }
-  return format;
+/** Checks the next draft if it exists, otherwise the league's latest one. */
+export function isAuction(drafts: Draft[], targetSeason: string): boolean {
+  const latest = [...drafts].sort((a, b) => Number(b.season) - Number(a.season))[0];
+  return (drafts.find((draft) => draft.season === targetSeason) ?? latest)?.type === "auction";
 }
 
-export function buildPicks(slots: number[], format: DraftFormat, traded: TradedPick[], season: string): Pick[] {
-  const owners = new Map(
-    traded
-      .filter((pick) => pick.season === season)
-      .map((pick) => [`${pick.round}:${pick.roster_id}`, pick.owner_id]),
+/** Who holds each team's first-round pick, by the original team's roster ID. Untraded picks are absent. */
+export function firstRoundOwners(traded: TradedPick[], season: string): Map<number, number> {
+  return new Map(
+    traded.filter((pick) => pick.season === season && pick.round === 1).map((pick) => [pick.roster_id, pick.owner_id]),
   );
-  const picks: Pick[] = [];
-  let reversed = false;
-  for (let round = 1; round <= format.rounds; round++) {
-    // Snake flips every round, except that a reversal round repeats the one before it.
-    if (format.type === "snake" && round > 1 && round !== format.reversalRound) reversed = !reversed;
-    const order = reversed ? [...slots].reverse() : slots;
-    order.forEach((originalId, index) => {
-      const ownerId = owners.get(`${round}:${originalId}`) ?? originalId;
-      picks.push({ round, position: index + 1, ownerId, originalId });
-    });
-  }
-  return picks;
 }

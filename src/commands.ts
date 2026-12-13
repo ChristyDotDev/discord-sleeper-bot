@@ -1,7 +1,7 @@
 import type { LeagueStore } from "./db.js";
 import { escapeMarkdown } from "./discord.js";
 import { findDonuts, lastCompletedWeek } from "./donuts.js";
-import { buildPicks, draftFormat, maxPoints, rankSlots, type Slot } from "./draftOrder.js";
+import { firstRoundOwners, isAuction, maxPoints, rankSlots, type Slot } from "./draftOrder.js";
 import { addLivePoints, liveWeek } from "./livePoints.js";
 import { teamNames, type League, type Roster, type Sleeper } from "./sleeper.js";
 
@@ -17,7 +17,7 @@ export const commandDefinitions = [
     options: [{ type: 3, name: "league_id", description: "Your Sleeper league ID", required: true, max_length: 30 }],
   },
   { ...serverOnly, name: "donuts", description: "List every week a team started a player who scored 0" },
-  { ...serverOnly, name: "tankathon", description: "Show the projected draft order" },
+  { ...serverOnly, name: "tankathon", description: "Show the projected first round draft order" },
 ];
 
 export interface Deps {
@@ -120,24 +120,22 @@ async function tankathon(league: League, sleeper: Sleeper): Promise<string> {
   const sourceRosters = live ? await withLiveWeek(source, scoredRosters, live, sleeper) : scoredRosters;
   if (sourceRosters.every((roster) => maxPoints(roster) === 0)) return unavailable;
 
-  const format = draftFormat(league, drafts, targetSeason);
-  if (format.type === "auction") return "This league uses an auction draft, so there is no draft order.";
+  if (isAuction(drafts, targetSeason)) return "This league uses an auction draft, so there is no draft order.";
 
   const teams = teamNames(rosters, users);
   const slots = rankSlots(source, sourceRosters, bracket);
-  const picks = buildPicks(slots.map((slot) => slot.rosterId), format, traded, targetSeason);
-  const lines = [`🏈 **${escapeMarkdown(league.name)}: ${targetSeason} draft order**`];
+  const owners = firstRoundOwners(traded, targetSeason);
+  const lines = [`🏈 **${escapeMarkdown(league.name)}: ${targetSeason} first round**`];
   if (source.status !== "complete") {
     lines.push(`*Projection: ${live ? `includes live week ${live} scores` : "the season is still being played"}.*`);
   }
-  lines.push("*Round 1 shows the original team's Max PF, and how far it is above the team before it.*");
-  for (const pick of picks) {
-    if (pick.position === 1) lines.push("", `**Round ${pick.round}**`);
-    const original = pick.ownerId === pick.originalId ? "" : ` (${teamLabel(teams, pick.originalId)})`;
-    const number = `${pick.round}.${String(pick.position).padStart(2, "0")}`;
-    const slot = pick.round === 1 ? slots[pick.position - 1] : undefined;
-    lines.push(`\`${number}\` ${teamLabel(teams, pick.ownerId)}${original}${slot ? maxPfLabel(slot) : ""}`);
-  }
+  lines.push("*Shows the original team's Max PF, and how far it is above the team before it.*", "");
+  slots.forEach((slot, index) => {
+    const ownerId = owners.get(slot.rosterId) ?? slot.rosterId;
+    const original = ownerId === slot.rosterId ? "" : ` (${teamLabel(teams, slot.rosterId)})`;
+    const number = `1.${String(index + 1).padStart(2, "0")}`;
+    lines.push(`\`${number}\` ${teamLabel(teams, ownerId)}${original}${maxPfLabel(slot)}`);
+  });
   return lines.join("\n");
 }
 

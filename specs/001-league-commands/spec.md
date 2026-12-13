@@ -13,10 +13,9 @@ anyone in it can see the league's "donuts" (starters who scored 0) and projected
    and season. Running it again with another ID replaces the link.
 2. **Donuts**: A member runs `/donuts` and sees, week by week, which teams started a player who
    scored 0, and who the player was.
-3. **Tankathon**: A member runs `/tankathon` and sees the projected draft order:
+3. **Tankathon**: A member runs `/tankathon` and sees the projected first round:
 
    ```
-   Round 1
    1.01  Alex
    1.02  Sam (Jordan)     <- Sam owns the pick; it was originally Jordan's
    ```
@@ -69,14 +68,14 @@ anyone in it can see the league's "donuts" (starters who scored 0) and projected
 - **FR-14**: While the season is still being played, the order is a projection. Teams currently
   outside the playoff places count as having missed the playoffs. Playoff teams not yet knocked out
   come after every eliminated team, ordered by Max PF. The reply says it is a projection.
-- **FR-15**: The number of rounds, the draft type (linear or snake) and any reversal round come from
-  Sleeper: from the next draft if it exists, otherwise from the league's most recent draft.
+- **FR-15**: Only the first round is shown. Leagues that use an auction draft are told there is no
+  draft order.
 - **FR-16**: Each pick shows its current owner. If it has been traded, the original owner follows in
   brackets. A pick traded back to its original owner has no brackets.
 - **FR-17**: The next draft is the following season's, unless the linked league has not yet drafted
   this season. In that case it is this season's draft, ordered by the previous season's results.
 - **FR-18**: If no Max PF exists yet, the bot says the order is not available.
-- **FR-19**: Round 1 shows the original team's Max PF and its gap above the team one slot earlier. The
+- **FR-19**: Each pick shows the original team's Max PF and its gap above the team one slot earlier. The
   first team in each stage has no gap, because stage outranks Max PF.
 - **FR-20**: During a regular season week, each team's best possible lineup from that week's live scores
   is added to its Max PF, and the reply says so. Playoff places still come from completed weeks.
