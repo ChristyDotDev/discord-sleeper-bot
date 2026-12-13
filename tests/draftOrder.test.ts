@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
-import { buildPicks, draftFormat, slotOrder } from "../src/draftOrder.js";
+import { buildPicks, draftFormat, rankSlots } from "../src/draftOrder.js";
 import { league, roster, season } from "./helpers.js";
+
+const slotOrder = (...args: Parameters<typeof rankSlots>) => rankSlots(...args).map((slot) => slot.rosterId);
 
 describe("reference league", () => {
   test.each([
@@ -68,6 +70,12 @@ describe("slotOrder", () => {
     const divided = { ...midSeason, settings: { ...midSeason.settings, divisions: 2 } };
     expect(slotOrder(divided, rosters, [])).toEqual([2, 3, 1]);
   });
+});
+
+test("gaps compare neighbours, and restart at each stage", () => {
+  const bracket = [{ r: 1, p: 1, t1: 3, t2: 4, w: 4, l: 3 }];
+  const slots = rankSlots(league(), [roster(1, 500), roster(2, 620), roster(3, 900), roster(4, 800)], bracket);
+  expect(slots.map(({ rosterId, gap }) => [rosterId, gap])).toEqual([[1, null], [2, 120], [3, null], [4, null]]);
 });
 
 describe("draftFormat", () => {

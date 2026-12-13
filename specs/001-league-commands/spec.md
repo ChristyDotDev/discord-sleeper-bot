@@ -76,6 +76,10 @@ anyone in it can see the league's "donuts" (starters who scored 0) and projected
 - **FR-17**: The next draft is the following season's, unless the linked league has not yet drafted
   this season. In that case it is this season's draft, ordered by the previous season's results.
 - **FR-18**: If no Max PF exists yet, the bot says the order is not available.
+- **FR-19**: Round 1 shows the original team's Max PF and its gap above the team one slot earlier. The
+  first team in each stage has no gap, because stage outranks Max PF.
+- **FR-20**: During a regular season week, each team's best possible lineup from that week's live scores
+  is added to its Max PF, and the reply says so. Playoff places still come from completed weeks.
 
 ## Constraints
 

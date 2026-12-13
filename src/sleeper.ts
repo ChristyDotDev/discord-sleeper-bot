@@ -6,6 +6,7 @@ export interface League {
   season: string;
   status: string;
   previous_league_id: string | null;
+  roster_positions?: string[];
   settings: {
     type?: number;
     playoff_teams?: number;
@@ -70,6 +71,13 @@ export interface Matchup {
   matchup_id: number | null;
   starters: string[] | null;
   starters_points: (number | null)[] | null;
+  /** Scores for the whole roster, bench included. */
+  players_points?: Record<string, number> | null;
+}
+
+export interface Player {
+  name: string;
+  positions: string[];
 }
 
 export interface NflState {
@@ -87,11 +95,11 @@ export interface Sleeper {
   tradedPicks(id: string): Promise<TradedPick[]>;
   matchups(id: string, week: number): Promise<Matchup[]>;
   nflState(): Promise<NflState>;
-  playerNames(): Promise<Record<string, string>>;
+  players(): Promise<Record<string, Player>>;
 }
 
 const BASE = "https://api.sleeper.app/v1";
-const PLAYER_CACHE_KEY = "sleeper-player-names-v1";
+const PLAYER_CACHE_KEY = "sleeper-players-v1";
 const ONE_DAY_SECONDS = 24 * 60 * 60;
 
 /** Sleeper answers unknown IDs with a 404 or a null body; both become null. */
@@ -118,29 +126,31 @@ interface RawPlayer {
   full_name?: string;
   first_name?: string;
   last_name?: string;
+  fantasy_positions?: string[] | null;
 }
 
-async function playerNames(): Promise<Record<string, string>> {
+async function players(): Promise<Record<string, Player>> {
   try {
     const cached = await getCache().get(PLAYER_CACHE_KEY);
-    if (cached) return cached as Record<string, string>;
+    if (cached) return cached as Record<string, Player>;
   } catch {
-    console.warn("Player name cache read failed");
+    console.warn("Player cache read failed");
   }
 
-  const players = await get<Record<string, RawPlayer>>("/players/nfl", 30_000);
-  if (!players) throw new Error("Sleeper returned no players");
-  const names: Record<string, string> = {};
-  for (const [id, player] of Object.entries(players)) {
-    names[id] = player.full_name || `${player.first_name ?? ""} ${player.last_name ?? ""}`.trim() || id;
+  const raw = await get<Record<string, RawPlayer>>("/players/nfl", 30_000);
+  if (!raw) throw new Error("Sleeper returned no players");
+  const slim: Record<string, Player> = {};
+  for (const [id, player] of Object.entries(raw)) {
+    const name = player.full_name || `${player.first_name ?? ""} ${player.last_name ?? ""}`.trim() || id;
+    slim[id] = { name, positions: player.fantasy_positions ?? [] };
   }
 
   try {
-    await getCache().set(PLAYER_CACHE_KEY, names, { ttl: ONE_DAY_SECONDS });
+    await getCache().set(PLAYER_CACHE_KEY, slim, { ttl: ONE_DAY_SECONDS });
   } catch {
-    console.warn("Player name cache write failed");
+    console.warn("Player cache write failed");
   }
-  return names;
+  return slim;
 }
 
 export const sleeper: Sleeper = {
@@ -156,7 +166,7 @@ export const sleeper: Sleeper = {
     if (!state) throw new Error("Sleeper returned no NFL state");
     return state;
   },
-  playerNames,
+  players,
 };
 
 export function teamNames(rosters: Roster[], users: User[]): Map<number, string> {

@@ -8,6 +8,13 @@ export interface Pick {
   originalId: number;
 }
 
+export interface Slot {
+  rosterId: number;
+  maxPf: number;
+  /** Max PF above the team one slot earlier, or null for the first team in each stage. */
+  gap: number | null;
+}
+
 export interface DraftFormat {
   type: string;
   rounds: number;
@@ -52,8 +59,8 @@ function playoffTeams(league: League, rosters: Roster[], bracket: BracketMatch[]
   return new Set(seeds.slice(0, league.settings.playoff_teams ?? 0).map((roster) => roster.roster_id));
 }
 
-/** Roster IDs from first pick to last: stage exited, then Max PF, lowest first. */
-export function slotOrder(league: League, rosters: Roster[], bracket: BracketMatch[]): number[] {
+/** Teams from first pick to last: stage exited, then Max PF, lowest first. */
+export function rankSlots(league: League, rosters: Roster[], bracket: BracketMatch[]): Slot[] {
   const inPlayoffs = playoffTeams(league, rosters, bracket);
   const stage = (id: number): number => {
     if (!inPlayoffs.has(id)) return 0;
@@ -61,15 +68,20 @@ export function slotOrder(league: League, rosters: Roster[], bracket: BracketMat
     const loss = bracket.find((match) => match.l === id && (match.p === undefined || match.p === 1));
     return loss ? loss.r : Number.MAX_SAFE_INTEGER;
   };
-  return [...rosters]
-    .sort(
-      (a, b) =>
-        stage(a.roster_id) - stage(b.roster_id) ||
-        maxPoints(a) - maxPoints(b) ||
-        pointsFor(a) - pointsFor(b) ||
-        a.roster_id - b.roster_id,
-    )
-    .map((roster) => roster.roster_id);
+  const ordered = [...rosters].sort(
+    (a, b) =>
+      stage(a.roster_id) - stage(b.roster_id) ||
+      maxPoints(a) - maxPoints(b) ||
+      pointsFor(a) - pointsFor(b) ||
+      a.roster_id - b.roster_id,
+  );
+  return ordered.map((roster, index) => {
+    const before = ordered[index - 1];
+    // Stage comes before Max PF, so a gap between teams in different stages would mean nothing.
+    const comparable = before && stage(before.roster_id) === stage(roster.roster_id);
+    const maxPf = maxPoints(roster);
+    return { rosterId: roster.roster_id, maxPf, gap: comparable ? maxPf - maxPoints(before) : null };
+  });
 }
 
 /** Uses the next draft's own settings if it exists, otherwise the latest draft's. */

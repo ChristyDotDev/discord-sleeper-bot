@@ -56,7 +56,7 @@ export function fakeSleeper(overrides: Partial<Sleeper> = {}): Sleeper {
     tradedPicks: async (id) => get(id)?.tradedPicks ?? [],
     matchups: async (_id, week) => (week === 8 ? fixtures.week8 : []),
     nflState: async () => ({ season: "2026", season_type: "regular", week: 14 }),
-    playerNames: async () => ({}),
+    players: async () => ({}),
     ...overrides,
   };
 }

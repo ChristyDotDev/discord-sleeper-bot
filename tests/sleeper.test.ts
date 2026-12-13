@@ -19,12 +19,12 @@ test("outages and empty rosters are errors", async () => {
   await expect(sleeper.rosters("1")).rejects.toThrow();
 });
 
-test("names players once, then uses the cache", async () => {
-  const fetchMock = vi.fn(async () => Response.json({ "1": { full_name: "A B" }, PHI: { first_name: "Philadelphia", last_name: "Eagles" } }));
+test("loads players once, then uses the cache", async () => {
+  const fetchMock = vi.fn(async () => Response.json({ "1": { full_name: "A B", fantasy_positions: ["RB"] }, PHI: { first_name: "Philadelphia", last_name: "Eagles" } }));
   vi.stubGlobal("fetch", fetchMock);
-  const expected = { "1": "A B", PHI: "Philadelphia Eagles" };
-  expect(await sleeper.playerNames()).toEqual(expected);
-  expect(await sleeper.playerNames()).toEqual(expected);
+  const expected = { "1": { name: "A B", positions: ["RB"] }, PHI: { name: "Philadelphia Eagles", positions: [] } };
+  expect(await sleeper.players()).toEqual(expected);
+  expect(await sleeper.players()).toEqual(expected);
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 

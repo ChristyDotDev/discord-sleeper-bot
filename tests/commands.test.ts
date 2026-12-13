@@ -49,6 +49,11 @@ test("/tankathon shows every pick, with original owners in brackets", async () =
   expect(moved.length).toBeGreaterThan(0);
   expect(picks.filter((line) => line.includes("(Manager"))).toHaveLength(moved.length);
   expect(text).toContain("Projection");
+  // Max PF and gaps appear in round 1 only. The first team in each stage has no gap.
+  expect(picks.filter((line) => / · \d+\.\d\d/.test(line)).map((line) => line.slice(1, 2))).toEqual(Array(10).fill("1"));
+  expect(picks[0]).toMatch(/ · 1502\.74$/);
+  expect(picks[1]).toMatch(/ · 1514\.30 · \+11\.56$/);
+  expect(picks[4]).toMatch(/ · 1795\.84$/);
 });
 
 test("/tankathon uses last season when this season has not drafted", async () => {
@@ -79,4 +84,24 @@ test("/donuts groups by week, and handles none", async () => {
   expect(text).toContain("(7)");
   const none = { ...deps, sleeper: fakeSleeper({ matchups: async () => [] }) };
   expect(await run(none, "donuts")).toContain("No donuts");
+});
+
+test("/tankathon adds the live week's best lineups to Max PF", async () => {
+  const base = fakeSleeper();
+  const deps = await setup({
+    league: async (id) => {
+      const found = await base.league(id);
+      return found && { ...found, roster_positions: ["QB", "BN"] };
+    },
+    matchups: async (_id, week) =>
+      week === 14
+        ? [{ roster_id: 1, matchup_id: 1, starters: ["low"], starters_points: [5], players_points: { low: 5, high: 20 } }]
+        : [],
+    players: async () => ({ low: { name: "Low", positions: ["QB"] }, high: { name: "High", positions: ["QB"] } }),
+  });
+  await run(deps, "link-league", "guild-a", "2026");
+  const text = await run(deps, "tankathon");
+  expect(text).toContain("includes live week 14 scores");
+  // Team 1 goes from 1502.74 to 1522.74, which moves it behind team 3 on 1514.30.
+  expect(text).toMatch(/`1\.01`.* · 1514\.30\n`1\.02`.* · 1522\.74 · \+8\.44/);
 });
