@@ -1,0 +1,2432 @@
+{
+ "seasons": [
+  {
+   "league": {
+    "league_id": "league-2026",
+    "name": "Reference League",
+    "season": "2026",
+    "status": "in_season",
+    "previous_league_id": "league-2025",
+    "settings": {
+     "type": 2,
+     "playoff_teams": 6,
+     "playoff_week_start": 15,
+     "draft_rounds": 4,
+     "divisions": 0,
+     "last_scored_leg": 13
+    }
+   },
+   "rosters": [
+    {
+     "roster_id": 1,
+     "owner_id": "user-1",
+     "settings": {
+      "wins": 2,
+      "losses": 11,
+      "ties": 0,
+      "fpts": 1185,
+      "fpts_decimal": 70,
+      "ppts": 1502,
+      "ppts_decimal": 74,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 2,
+     "owner_id": "user-2",
+     "settings": {
+      "wins": 3,
+      "losses": 10,
+      "ties": 0,
+      "fpts": 1342,
+      "fpts_decimal": 36,
+      "ppts": 1953,
+      "ppts_decimal": 46,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 3,
+     "owner_id": "user-3",
+     "settings": {
+      "wins": 1,
+      "losses": 12,
+      "ties": 0,
+      "fpts": 1190,
+      "fpts_decimal": 22,
+      "ppts": 1514,
+      "ppts_decimal": 30,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 4,
+     "owner_id": "user-4",
+     "settings": {
+      "wins": 10,
+      "losses": 3,
+      "ties": 0,
+      "fpts": 1495,
+      "fpts_decimal": 22,
+      "ppts": 1851,
+      "ppts_decimal": 88,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 5,
+     "owner_id": "user-5",
+     "settings": {
+      "wins": 5,
+      "losses": 8,
+      "ties": 0,
+      "fpts": 1383,
+      "fpts_decimal": 90,
+      "ppts": 1691,
+      "ppts_decimal": 84,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 6,
+     "owner_id": "user-6",
+     "settings": {
+      "wins": 7,
+      "losses": 6,
+      "ties": 0,
+      "fpts": 1430,
+      "fpts_decimal": 54,
+      "ppts": 1795,
+      "ppts_decimal": 84,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 7,
+     "owner_id": "user-7",
+     "settings": {
+      "wins": 11,
+      "losses": 2,
+      "ties": 0,
+      "fpts": 1722,
+      "fpts_decimal": 90,
+      "ppts": 2070,
+      "ppts_decimal": 6,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 8,
+     "owner_id": "user-8",
+     "settings": {
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1635,
+      "fpts_decimal": 94,
+      "ppts": 2103,
+      "ppts_decimal": 20,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 9,
+     "owner_id": "user-9",
+     "settings": {
+      "wins": 10,
+      "losses": 3,
+      "ties": 0,
+      "fpts": 1744,
+      "fpts_decimal": 40,
+      "ppts": 2029,
+      "ppts_decimal": 38,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 10,
+     "owner_id": "user-10",
+     "settings": {
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1693,
+      "fpts_decimal": 72,
+      "ppts": 2018,
+      "ppts_decimal": 58,
+      "division": 2
+     }
+    }
+   ],
+   "bracket": [
+    {
+     "m": 1,
+     "r": 1,
+     "l": null,
+     "w": null,
+     "t1": 10,
+     "t2": 8
+    },
+    {
+     "m": 2,
+     "r": 1,
+     "l": null,
+     "w": null,
+     "t1": 6,
+     "t2": 4
+    },
+    {
+     "m": 3,
+     "r": 2,
+     "l": null,
+     "w": null,
+     "t1": 7,
+     "t2": null
+    },
+    {
+     "m": 4,
+     "r": 2,
+     "l": null,
+     "w": null,
+     "t1": 9,
+     "t2": null
+    },
+    {
+     "p": 5,
+     "m": 5,
+     "r": 2,
+     "l": null,
+     "w": null,
+     "t1": null,
+     "t2": null
+    },
+    {
+     "p": 1,
+     "m": 6,
+     "r": 3,
+     "l": null,
+     "w": null,
+     "t1": null,
+     "t2": null,
+     "t2_from": {
+      "w": 4
+     },
+     "t1_from": {
+      "w": 3
+     }
+    },
+    {
+     "p": 3,
+     "m": 7,
+     "r": 3,
+     "l": null,
+     "w": null,
+     "t1": null,
+     "t2": null,
+     "t2_from": {
+      "l": 4
+     },
+     "t1_from": {
+      "l": 3
+     }
+    }
+   ],
+   "drafts": [
+    {
+     "season": "2026",
+     "status": "complete",
+     "type": "linear",
+     "settings": {
+      "rounds": 4,
+      "reversal_round": 0
+     },
+     "draft_order": {
+      "user-8": 6,
+      "user-1": 1,
+      "user-4": 2,
+      "user-2": 3,
+      "user-6": 7,
+      "user-5": 5,
+      "user-7": 10,
+      "user-3": 4,
+      "user-9": 8,
+      "user-10": 9
+     }
+    }
+   ],
+   "tradedPicks": [
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 1,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 1,
+     "owner_id": 3
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 1,
+     "owner_id": 4
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 1,
+     "owner_id": 8
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 2,
+     "owner_id": 5
+    },
+    {
+     "season": "2026",
+     "round": 4,
+     "roster_id": 3,
+     "owner_id": 5
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 4,
+     "owner_id": 10
+    },
+    {
+     "season": "2026",
+     "round": 4,
+     "roster_id": 4,
+     "owner_id": 8
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 4,
+     "owner_id": 2
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 4,
+     "owner_id": 2
+    },
+    {
+     "season": "2027",
+     "round": 3,
+     "roster_id": 4,
+     "owner_id": 9
+    },
+    {
+     "season": "2028",
+     "round": 1,
+     "roster_id": 4,
+     "owner_id": 2
+    },
+    {
+     "season": "2029",
+     "round": 1,
+     "roster_id": 4,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 5
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 8
+    },
+    {
+     "season": "2026",
+     "round": 4,
+     "roster_id": 5,
+     "owner_id": 8
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 10
+    },
+    {
+     "season": "2027",
+     "round": 4,
+     "roster_id": 5,
+     "owner_id": 9
+    },
+    {
+     "season": "2028",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 1
+    },
+    {
+     "season": "2028",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 3
+    },
+    {
+     "season": "2028",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 8
+    },
+    {
+     "season": "2028",
+     "round": 4,
+     "roster_id": 5,
+     "owner_id": 8
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 4
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 7,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 8,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 8,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 8,
+     "owner_id": 8
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 8,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 3,
+     "roster_id": 8,
+     "owner_id": 1
+    },
+    {
+     "season": "2028",
+     "round": 1,
+     "roster_id": 8,
+     "owner_id": 1
+    },
+    {
+     "season": "2029",
+     "round": 2,
+     "roster_id": 8,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 9
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 7
+    },
+    {
+     "season": "2027",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2028",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2029",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 5
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 10,
+     "owner_id": 3
+    },
+    {
+     "season": "2028",
+     "round": 2,
+     "roster_id": 10,
+     "owner_id": 5
+    }
+   ]
+  },
+  {
+   "league": {
+    "league_id": "league-2025",
+    "name": "Reference League",
+    "season": "2025",
+    "status": "complete",
+    "previous_league_id": "league-2024",
+    "settings": {
+     "type": 2,
+     "playoff_teams": 6,
+     "playoff_week_start": 15,
+     "draft_rounds": 4,
+     "divisions": 0,
+     "last_scored_leg": 17
+    }
+   },
+   "rosters": [
+    {
+     "roster_id": 1,
+     "owner_id": "user-1",
+     "settings": {
+      "wins": 6,
+      "losses": 8,
+      "ties": 0,
+      "fpts": 1315,
+      "fpts_decimal": 14,
+      "ppts": 1670,
+      "ppts_decimal": 74,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 2,
+     "owner_id": "user-2",
+     "settings": {
+      "wins": 2,
+      "losses": 12,
+      "ties": 0,
+      "fpts": 1303,
+      "fpts_decimal": 50,
+      "ppts": 1807,
+      "ppts_decimal": 98,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 3,
+     "owner_id": "user-3",
+     "settings": {
+      "wins": 5,
+      "losses": 9,
+      "ties": 0,
+      "fpts": 1421,
+      "fpts_decimal": 2,
+      "ppts": 1897,
+      "ppts_decimal": 6,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 4,
+     "owner_id": "user-4",
+     "settings": {
+      "wins": 5,
+      "losses": 9,
+      "ties": 0,
+      "fpts": 1401,
+      "fpts_decimal": 22,
+      "ppts": 1713,
+      "ppts_decimal": 52,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 5,
+     "owner_id": "user-5",
+     "settings": {
+      "wins": 6,
+      "losses": 8,
+      "ties": 0,
+      "fpts": 1603,
+      "fpts_decimal": 0,
+      "ppts": 1849,
+      "ppts_decimal": 46,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 6,
+     "owner_id": "user-6",
+     "settings": {
+      "wins": 10,
+      "losses": 4,
+      "ties": 0,
+      "fpts": 1754,
+      "fpts_decimal": 46,
+      "ppts": 2051,
+      "ppts_decimal": 98,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 7,
+     "owner_id": "user-7",
+     "settings": {
+      "wins": 11,
+      "losses": 3,
+      "ties": 0,
+      "fpts": 1886,
+      "fpts_decimal": 86,
+      "ppts": 2457,
+      "ppts_decimal": 66,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 8,
+     "owner_id": "user-8",
+     "settings": {
+      "wins": 8,
+      "losses": 6,
+      "ties": 0,
+      "fpts": 1788,
+      "fpts_decimal": 99,
+      "ppts": 2327,
+      "ppts_decimal": 36,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 9,
+     "owner_id": "user-9",
+     "settings": {
+      "wins": 8,
+      "losses": 6,
+      "ties": 0,
+      "fpts": 1769,
+      "fpts_decimal": 68,
+      "ppts": 2078,
+      "ppts_decimal": 44,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 10,
+     "owner_id": "user-10",
+     "settings": {
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1702,
+      "fpts_decimal": 14,
+      "ppts": 2085,
+      "ppts_decimal": 84,
+      "division": 2
+     }
+    }
+   ],
+   "bracket": [
+    {
+     "m": 1,
+     "r": 1,
+     "l": 8,
+     "w": 9,
+     "t1": 8,
+     "t2": 9
+    },
+    {
+     "m": 2,
+     "r": 1,
+     "l": 5,
+     "w": 10,
+     "t1": 5,
+     "t2": 10
+    },
+    {
+     "m": 3,
+     "r": 2,
+     "l": 9,
+     "w": 7,
+     "t1": 7,
+     "t2": 9
+    },
+    {
+     "m": 4,
+     "r": 2,
+     "l": 6,
+     "w": 10,
+     "t1": 6,
+     "t2": 10
+    },
+    {
+     "p": 5,
+     "m": 5,
+     "r": 2,
+     "l": 8,
+     "w": 5,
+     "t1": 8,
+     "t2": 5
+    },
+    {
+     "p": 1,
+     "m": 6,
+     "r": 3,
+     "l": 10,
+     "w": 7,
+     "t1": 7,
+     "t2": 10,
+     "t2_from": {
+      "w": 4
+     },
+     "t1_from": {
+      "w": 3
+     }
+    },
+    {
+     "p": 3,
+     "m": 7,
+     "r": 3,
+     "l": 6,
+     "w": 9,
+     "t1": 9,
+     "t2": 6,
+     "t2_from": {
+      "l": 4
+     },
+     "t1_from": {
+      "l": 3
+     }
+    }
+   ],
+   "drafts": [
+    {
+     "season": "2025",
+     "status": "complete",
+     "type": "linear",
+     "settings": {
+      "rounds": 4,
+      "reversal_round": 0
+     },
+     "draft_order": {
+      "user-8": 4,
+      "user-1": 7,
+      "user-4": 1,
+      "user-2": 5,
+      "user-6": 8,
+      "user-5": 2,
+      "user-7": 6,
+      "user-3": 3,
+      "user-9": 9,
+      "user-10": 10
+     }
+    }
+   ],
+   "tradedPicks": [
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 1,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 1,
+     "owner_id": 7
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 1,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 1,
+     "owner_id": 3
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 1,
+     "owner_id": 4
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 2,
+     "owner_id": 5
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 3,
+     "owner_id": 9
+    },
+    {
+     "season": "2026",
+     "round": 4,
+     "roster_id": 3,
+     "owner_id": 5
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 4,
+     "owner_id": 8
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 4,
+     "owner_id": 8
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 4,
+     "owner_id": 10
+    },
+    {
+     "season": "2026",
+     "round": 4,
+     "roster_id": 4,
+     "owner_id": 8
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 5
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 4,
+     "roster_id": 5,
+     "owner_id": 6
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 5
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 8
+    },
+    {
+     "season": "2026",
+     "round": 4,
+     "roster_id": 5,
+     "owner_id": 8
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 5
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 4,
+     "roster_id": 5,
+     "owner_id": 9
+    },
+    {
+     "season": "2028",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 5
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 6,
+     "owner_id": 8
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 6,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 4,
+     "roster_id": 6,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 3
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 7,
+     "owner_id": 3
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 7,
+     "owner_id": 3
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 4
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 5
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 8,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 8,
+     "owner_id": 7
+    },
+    {
+     "season": "2025",
+     "round": 4,
+     "roster_id": 8,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 8,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 8,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 8,
+     "owner_id": 8
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 8,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 3,
+     "roster_id": 8,
+     "owner_id": 1
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 10
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 8
+    },
+    {
+     "season": "2025",
+     "round": 4,
+     "roster_id": 9,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2027",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 7
+    },
+    {
+     "season": "2027",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2028",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 5
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 10,
+     "owner_id": 2
+    }
+   ]
+  },
+  {
+   "league": {
+    "league_id": "league-2024",
+    "name": "Reference League",
+    "season": "2024",
+    "status": "complete",
+    "previous_league_id": "league-2023",
+    "settings": {
+     "type": 2,
+     "playoff_teams": 6,
+     "playoff_week_start": 15,
+     "draft_rounds": 4,
+     "divisions": 0,
+     "last_scored_leg": 17
+    }
+   },
+   "rosters": [
+    {
+     "roster_id": 1,
+     "owner_id": "user-1",
+     "settings": {
+      "wins": 11,
+      "losses": 3,
+      "ties": 0,
+      "fpts": 1734,
+      "fpts_decimal": 52,
+      "ppts": 2026,
+      "ppts_decimal": 34,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 2,
+     "owner_id": "user-2",
+     "settings": {
+      "wins": 7,
+      "losses": 7,
+      "ties": 0,
+      "fpts": 1439,
+      "fpts_decimal": 50,
+      "ppts": 1916,
+      "ppts_decimal": 26,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 3,
+     "owner_id": "user-3",
+     "settings": {
+      "wins": 5,
+      "losses": 9,
+      "ties": 0,
+      "fpts": 1537,
+      "fpts_decimal": 54,
+      "ppts": 1981,
+      "ppts_decimal": 20,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 4,
+     "owner_id": "user-4",
+     "settings": {
+      "wins": 1,
+      "losses": 13,
+      "ties": 0,
+      "fpts": 1100,
+      "fpts_decimal": 40,
+      "ppts": 1329,
+      "ppts_decimal": 14,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 5,
+     "owner_id": "user-5",
+     "settings": {
+      "wins": 5,
+      "losses": 9,
+      "ties": 0,
+      "fpts": 1602,
+      "fpts_decimal": 98,
+      "ppts": 1804,
+      "ppts_decimal": 70,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 6,
+     "owner_id": "user-6",
+     "settings": {
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1678,
+      "fpts_decimal": 46,
+      "ppts": 2113,
+      "ppts_decimal": 44,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 7,
+     "owner_id": "user-7",
+     "settings": {
+      "wins": 8,
+      "losses": 6,
+      "ties": 0,
+      "fpts": 1889,
+      "fpts_decimal": 74,
+      "ppts": 2356,
+      "ppts_decimal": 46,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 8,
+     "owner_id": "user-8",
+     "settings": {
+      "wins": 6,
+      "losses": 8,
+      "ties": 0,
+      "fpts": 1652,
+      "fpts_decimal": 4,
+      "ppts": 2164,
+      "ppts_decimal": 70,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 9,
+     "owner_id": "user-9",
+     "settings": {
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1746,
+      "fpts_decimal": 44,
+      "ppts": 2102,
+      "ppts_decimal": 60,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 10,
+     "owner_id": "user-10",
+     "settings": {
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1624,
+      "fpts_decimal": 78,
+      "ppts": 2093,
+      "ppts_decimal": 58,
+      "division": 2
+     }
+    }
+   ],
+   "bracket": [
+    {
+     "m": 1,
+     "r": 1,
+     "l": 7,
+     "w": 10,
+     "t1": 10,
+     "t2": 7
+    },
+    {
+     "m": 2,
+     "r": 1,
+     "l": 2,
+     "w": 6,
+     "t1": 2,
+     "t2": 6
+    },
+    {
+     "m": 3,
+     "r": 2,
+     "l": 1,
+     "w": 10,
+     "t1": 1,
+     "t2": 10
+    },
+    {
+     "m": 4,
+     "r": 2,
+     "l": 6,
+     "w": 9,
+     "t1": 9,
+     "t2": 6
+    },
+    {
+     "p": 5,
+     "m": 5,
+     "r": 2,
+     "l": 2,
+     "w": 7,
+     "t1": 7,
+     "t2": 2
+    },
+    {
+     "p": 1,
+     "m": 6,
+     "r": 3,
+     "l": 9,
+     "w": 10,
+     "t1": 10,
+     "t2": 9,
+     "t2_from": {
+      "w": 4
+     },
+     "t1_from": {
+      "w": 3
+     }
+    },
+    {
+     "p": 3,
+     "m": 7,
+     "r": 3,
+     "l": 6,
+     "w": 1,
+     "t1": 1,
+     "t2": 6,
+     "t2_from": {
+      "l": 4
+     },
+     "t1_from": {
+      "l": 3
+     }
+    }
+   ],
+   "drafts": [
+    {
+     "season": "2024",
+     "status": "complete",
+     "type": "linear",
+     "settings": {
+      "rounds": 4,
+      "reversal_round": 0
+     },
+     "draft_order": {
+      "user-8": 3,
+      "user-1": 5,
+      "user-4": 1,
+      "user-2": 4,
+      "user-6": 10,
+      "user-5": 7,
+      "user-7": 9,
+      "user-3": 8,
+      "user-9": 2,
+      "user-10": 6
+     }
+    }
+   ],
+   "tradedPicks": [
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 1,
+     "owner_id": 10
+    },
+    {
+     "season": "2024",
+     "round": 4,
+     "roster_id": 1,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 1,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 1,
+     "owner_id": 7
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 1,
+     "owner_id": 5
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 1,
+     "owner_id": 8
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 1,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 3,
+     "owner_id": 8
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 4,
+     "owner_id": 5
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 4,
+     "owner_id": 8
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2024",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 1
+    },
+    {
+     "season": "2024",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 5
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 4,
+     "roster_id": 5,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 8
+    },
+    {
+     "season": "2026",
+     "round": 4,
+     "roster_id": 5,
+     "owner_id": 9
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 6,
+     "owner_id": 8
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 6,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 4,
+     "roster_id": 6,
+     "owner_id": 2
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 4
+    },
+    {
+     "season": "2024",
+     "round": 2,
+     "roster_id": 7,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 3
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 7,
+     "owner_id": 3
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 7,
+     "owner_id": 3
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 8,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 8,
+     "owner_id": 7
+    },
+    {
+     "season": "2025",
+     "round": 4,
+     "roster_id": 8,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 8,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 8,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 8,
+     "owner_id": 8
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 7
+    },
+    {
+     "season": "2024",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 2
+    },
+    {
+     "season": "2024",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 9
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 10
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2025",
+     "round": 4,
+     "roster_id": 9,
+     "owner_id": 2
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 4
+    },
+    {
+     "season": "2026",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 1
+    },
+    {
+     "season": "2026",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 6
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 10,
+     "owner_id": 10
+    },
+    {
+     "season": "2024",
+     "round": 2,
+     "roster_id": 10,
+     "owner_id": 9
+    },
+    {
+     "season": "2024",
+     "round": 3,
+     "roster_id": 10,
+     "owner_id": 1
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 10,
+     "owner_id": 2
+    }
+   ]
+  },
+  {
+   "league": {
+    "league_id": "league-2023",
+    "name": "Reference League",
+    "season": "2023",
+    "status": "complete",
+    "previous_league_id": null,
+    "settings": {
+     "type": 2,
+     "playoff_teams": 6,
+     "playoff_week_start": 15,
+     "draft_rounds": 4,
+     "divisions": 0,
+     "last_scored_leg": 17
+    }
+   },
+   "rosters": [
+    {
+     "roster_id": 1,
+     "owner_id": "user-1",
+     "settings": {
+      "wins": 8,
+      "losses": 6,
+      "ties": 0,
+      "fpts": 1671,
+      "fpts_decimal": 22,
+      "ppts": 2094,
+      "ppts_decimal": 40,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 2,
+     "owner_id": "user-2",
+     "settings": {
+      "wins": 5,
+      "losses": 9,
+      "ties": 0,
+      "fpts": 1492,
+      "fpts_decimal": 28,
+      "ppts": 1891,
+      "ppts_decimal": 64,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 3,
+     "owner_id": "user-3",
+     "settings": {
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1645,
+      "fpts_decimal": 64,
+      "ppts": 1999,
+      "ppts_decimal": 96,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 4,
+     "owner_id": "user-4",
+     "settings": {
+      "wins": 3,
+      "losses": 11,
+      "ties": 0,
+      "fpts": 1117,
+      "fpts_decimal": 30,
+      "ppts": 1361,
+      "ppts_decimal": 26,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 5,
+     "owner_id": "user-5",
+     "settings": {
+      "wins": 6,
+      "losses": 8,
+      "ties": 0,
+      "fpts": 1567,
+      "fpts_decimal": 78,
+      "ppts": 1947,
+      "ppts_decimal": 24,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 6,
+     "owner_id": "user-6",
+     "settings": {
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1800,
+      "fpts_decimal": 28,
+      "ppts": 1970,
+      "ppts_decimal": 96,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 7,
+     "owner_id": "user-7",
+     "settings": {
+      "wins": 11,
+      "losses": 3,
+      "ties": 0,
+      "fpts": 1862,
+      "fpts_decimal": 70,
+      "ppts": 2344,
+      "ppts_decimal": 86,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 8,
+     "owner_id": "user-11",
+     "settings": {
+      "wins": 5,
+      "losses": 9,
+      "ties": 0,
+      "fpts": 1405,
+      "fpts_decimal": 74,
+      "ppts": 1838,
+      "ppts_decimal": 66,
+      "division": 2
+     }
+    },
+    {
+     "roster_id": 9,
+     "owner_id": "user-9",
+     "settings": {
+      "wins": 5,
+      "losses": 9,
+      "ties": 0,
+      "fpts": 1515,
+      "fpts_decimal": 68,
+      "ppts": 1797,
+      "ppts_decimal": 82,
+      "division": 1
+     }
+    },
+    {
+     "roster_id": 10,
+     "owner_id": "user-10",
+     "settings": {
+      "wins": 9,
+      "losses": 5,
+      "ties": 0,
+      "fpts": 1663,
+      "fpts_decimal": 46,
+      "ppts": 2173,
+      "ppts_decimal": 62,
+      "division": 2
+     }
+    }
+   ],
+   "bracket": [
+    {
+     "m": 1,
+     "r": 1,
+     "l": 1,
+     "w": 3,
+     "t1": 3,
+     "t2": 1
+    },
+    {
+     "m": 2,
+     "r": 1,
+     "l": 10,
+     "w": 5,
+     "t1": 5,
+     "t2": 10
+    },
+    {
+     "m": 3,
+     "r": 2,
+     "l": 5,
+     "w": 7,
+     "t1": 7,
+     "t2": 5
+    },
+    {
+     "m": 4,
+     "r": 2,
+     "l": 3,
+     "w": 6,
+     "t1": 6,
+     "t2": 3
+    },
+    {
+     "p": 5,
+     "m": 5,
+     "r": 2,
+     "l": 10,
+     "w": 1,
+     "t1": 10,
+     "t2": 1
+    },
+    {
+     "p": 1,
+     "m": 6,
+     "r": 3,
+     "l": 7,
+     "w": 6,
+     "t1": 7,
+     "t2": 6,
+     "t2_from": {
+      "w": 4
+     },
+     "t1_from": {
+      "w": 3
+     }
+    },
+    {
+     "p": 3,
+     "m": 7,
+     "r": 3,
+     "l": 3,
+     "w": 5,
+     "t1": 5,
+     "t2": 3,
+     "t2_from": {
+      "l": 4
+     },
+     "t1_from": {
+      "l": 3
+     }
+    }
+   ],
+   "drafts": [
+    {
+     "season": "2023",
+     "status": "complete",
+     "type": "linear",
+     "settings": {
+      "rounds": 4,
+      "reversal_round": 0
+     },
+     "draft_order": {
+      "user-1": 9,
+      "user-4": 7,
+      "user-11": 2,
+      "user-2": 3,
+      "user-6": 10,
+      "user-5": 8,
+      "user-7": 6,
+      "user-3": 5,
+      "user-9": 1,
+      "user-10": 4
+     }
+    }
+   ],
+   "tradedPicks": [
+    {
+     "season": "2023",
+     "round": 2,
+     "roster_id": 1,
+     "owner_id": 3
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 1,
+     "owner_id": 10
+    },
+    {
+     "season": "2024",
+     "round": 4,
+     "roster_id": 1,
+     "owner_id": 4
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 1,
+     "owner_id": 4
+    },
+    {
+     "season": "2023",
+     "round": 1,
+     "roster_id": 2,
+     "owner_id": 9
+    },
+    {
+     "season": "2023",
+     "round": 2,
+     "roster_id": 2,
+     "owner_id": 1
+    },
+    {
+     "season": "2023",
+     "round": 1,
+     "roster_id": 3,
+     "owner_id": 9
+    },
+    {
+     "season": "2023",
+     "round": 2,
+     "roster_id": 3,
+     "owner_id": 2
+    },
+    {
+     "season": "2023",
+     "round": 3,
+     "roster_id": 3,
+     "owner_id": 5
+    },
+    {
+     "season": "2023",
+     "round": 1,
+     "roster_id": 4,
+     "owner_id": 1
+    },
+    {
+     "season": "2023",
+     "round": 2,
+     "roster_id": 4,
+     "owner_id": 1
+    },
+    {
+     "season": "2023",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 10
+    },
+    {
+     "season": "2023",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 4
+    },
+    {
+     "season": "2023",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 9
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2024",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 1
+    },
+    {
+     "season": "2024",
+     "round": 3,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 2,
+     "roster_id": 5,
+     "owner_id": 4
+    },
+    {
+     "season": "2026",
+     "round": 1,
+     "roster_id": 5,
+     "owner_id": 9
+    },
+    {
+     "season": "2023",
+     "round": 2,
+     "roster_id": 6,
+     "owner_id": 4
+    },
+    {
+     "season": "2023",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 9
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 7,
+     "owner_id": 4
+    },
+    {
+     "season": "2024",
+     "round": 2,
+     "roster_id": 7,
+     "owner_id": 4
+    },
+    {
+     "season": "2023",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 9
+    },
+    {
+     "season": "2023",
+     "round": 3,
+     "roster_id": 9,
+     "owner_id": 10
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 7
+    },
+    {
+     "season": "2024",
+     "round": 2,
+     "roster_id": 9,
+     "owner_id": 2
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 9,
+     "owner_id": 10
+    },
+    {
+     "season": "2023",
+     "round": 2,
+     "roster_id": 10,
+     "owner_id": 8
+    },
+    {
+     "season": "2023",
+     "round": 3,
+     "roster_id": 10,
+     "owner_id": 1
+    },
+    {
+     "season": "2024",
+     "round": 1,
+     "roster_id": 10,
+     "owner_id": 10
+    },
+    {
+     "season": "2024",
+     "round": 2,
+     "roster_id": 10,
+     "owner_id": 5
+    },
+    {
+     "season": "2024",
+     "round": 3,
+     "roster_id": 10,
+     "owner_id": 1
+    },
+    {
+     "season": "2025",
+     "round": 1,
+     "roster_id": 10,
+     "owner_id": 9
+    }
+   ]
+  }
+ ],
+ "users": [
+  {
+   "user_id": "user-1",
+   "display_name": "Manager 1"
+  },
+  {
+   "user_id": "user-2",
+   "display_name": "Manager 2"
+  },
+  {
+   "user_id": "user-3",
+   "display_name": "Manager 3"
+  },
+  {
+   "user_id": "user-4",
+   "display_name": "Manager 4"
+  },
+  {
+   "user_id": "user-5",
+   "display_name": "Manager 5"
+  },
+  {
+   "user_id": "user-6",
+   "display_name": "Manager 6"
+  },
+  {
+   "user_id": "user-7",
+   "display_name": "Manager 7"
+  },
+  {
+   "user_id": "user-8",
+   "display_name": "Manager 8"
+  },
+  {
+   "user_id": "user-9",
+   "display_name": "Manager 9"
+  },
+  {
+   "user_id": "user-10",
+   "display_name": "Manager 10"
+  },
+  {
+   "user_id": "user-11",
+   "display_name": "Manager 11"
+  }
+ ],
+ "week8": [
+  {
+   "roster_id": 1,
+   "matchup_id": 4,
+   "starters": [
+    "4046",
+    "7611",
+    "13287",
+    "7526",
+    "4037",
+    "11610",
+    "3271",
+    "13301",
+    "8161"
+   ],
+   "starters_points": [
+    25.44,
+    10.5,
+    2.3,
+    13.4,
+    0.0,
+    12.5,
+    2.4,
+    7.9,
+    14.64
+   ]
+  },
+  {
+   "roster_id": 2,
+   "matchup_id": 1,
+   "starters": [
+    "4881",
+    "7594",
+    "8155",
+    "12519",
+    "13279",
+    "9997",
+    "12506",
+    "11586",
+    "6770"
+   ],
+   "starters_points": [
+    0.0,
+    21.4,
+    0.0,
+    15.1,
+    0.0,
+    0.0,
+    22.4,
+    13.3,
+    39.48
+   ]
+  },
+  {
+   "roster_id": 3,
+   "matchup_id": 3,
+   "starters": [
+    "3163",
+    "4147",
+    "12490",
+    "13294",
+    "8126",
+    "5045",
+    "7600",
+    "12498",
+    "5870"
+   ],
+   "starters_points": [
+    9.04,
+    2.4,
+    28.9,
+    8.7,
+    11.7,
+    7.3,
+    11.6,
+    4.9,
+    6.46
+   ]
+  },
+  {
+   "roster_id": 4,
+   "matchup_id": 5,
+   "starters": [
+    "9228",
+    "12527",
+    "13345",
+    "6801",
+    "12526",
+    "11646",
+    "7553",
+    "8148",
+    "11559"
+   ],
+   "starters_points": [
+    10.36,
+    8.8,
+    18.4,
+    32.5,
+    8.8,
+    7.6,
+    2.6,
+    15.0,
+    -2.9
+   ]
+  },
+  {
+   "roster_id": 5,
+   "matchup_id": 3,
+   "starters": [
+    "7523",
+    "11584",
+    "9224",
+    "6794",
+    "12501",
+    "8137",
+    "10859",
+    "10232",
+    "5849"
+   ],
+   "starters_points": [
+    18.4,
+    20.0,
+    11.1,
+    11.8,
+    17.4,
+    5.8,
+    6.5,
+    22.8,
+    19.9
+   ]
+  },
+  {
+   "roster_id": 6,
+   "matchup_id": 4,
+   "starters": [
+    "4984",
+    "4199",
+    "8228",
+    "6786",
+    "11624",
+    "13276",
+    "9484",
+    "12495",
+    "96"
+   ],
+   "starters_points": [
+    26.56,
+    5.0,
+    19.8,
+    9.3,
+    2.8,
+    0.0,
+    17.3,
+    6.9,
+    4.88
+   ]
+  },
+  {
+   "roster_id": 7,
+   "matchup_id": 2,
+   "starters": [
+    "3294",
+    "3198",
+    "11576",
+    "10213",
+    "7564",
+    "9493",
+    "11604",
+    "8150",
+    "4943"
+   ],
+   "starters_points": [
+    19.8,
+    13.0,
+    22.3,
+    0.0,
+    25.6,
+    19.5,
+    28.2,
+    12.4,
+    17.52
+   ]
+  },
+  {
+   "roster_id": 8,
+   "matchup_id": 2,
+   "starters": [
+    "6804",
+    "8151",
+    "9221",
+    "9488",
+    "4983",
+    "9501",
+    "9480",
+    "6790",
+    "4892"
+   ],
+   "starters_points": [
+    21.52,
+    10.4,
+    23.8,
+    20.8,
+    13.6,
+    15.1,
+    7.5,
+    26.9,
+    -1.6
+   ]
+  },
+  {
+   "roster_id": 9,
+   "matchup_id": 5,
+   "starters": [
+    "421",
+    "9509",
+    "6813",
+    "8112",
+    "10229",
+    "2449",
+    "12517",
+    "7588",
+    "11560"
+   ],
+   "starters_points": [
+    8.28,
+    7.6,
+    3.7,
+    1.3,
+    14.8,
+    11.3,
+    10.5,
+    5.2,
+    13.98
+   ]
+  },
+  {
+   "roster_id": 10,
+   "matchup_id": 1,
+   "starters": [
+    "11564",
+    "8138",
+    "5850",
+    "8167",
+    "7547",
+    "9487",
+    "8130",
+    "8146",
+    "11566"
+   ],
+   "starters_points": [
+    21.46,
+    17.1,
+    20.2,
+    12.3,
+    9.1,
+    3.1,
+    20.2,
+    11.3,
+    14.98
+   ]
+  }
+ ]
+}
