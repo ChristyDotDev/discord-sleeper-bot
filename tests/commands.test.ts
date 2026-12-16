@@ -16,6 +16,7 @@ test("only /link-league is limited to Manage Server, and all are server-only", (
     ["donuts", false],
     ["tankathon", false],
     ["luck", false],
+    ["median-luck", false],
     ["injury-report", false],
   ]);
   expect(commandDefinitions.every((c) => c.contexts.length === 1 && c.contexts[0] === 0)).toBe(true);
@@ -33,7 +34,7 @@ test("a bad ID keeps the existing link", async () => {
 test("a league linked in one guild is never used in another", async () => {
   const deps = await setup();
   await run(deps, "link-league", "guild-a", "2026");
-  for (const command of ["donuts", "tankathon", "luck", "injury-report"]) {
+  for (const command of ["donuts", "tankathon", "luck", "median-luck", "injury-report"]) {
     expect(await run(deps, command, "guild-b")).toContain("No league is linked");
   }
   await run(deps, "link-league", "guild-b", "2024");
@@ -176,6 +177,14 @@ test("/luck ranks teams over completed regular season weeks only", async () => {
     "`0.0` M: 0-2, all-play 0-6",
     "`0.0` M: 2-0, all-play 6-0",
     "`-1.3` M 💀: 0-2, all-play 4-2",
+  ]);
+
+  const median = (await run(deps, "median-luck")).split("\n").filter((line) => line.startsWith("`"));
+  expect(median.map((line) => line.replace(/Manager \d+/, "M"))).toEqual([
+    "`+0.7` M 🍀: 2-2 (2-0 H2H, 0-2 median), all-play 2-4",
+    "`0.0` M: 0-4 (0-2 H2H, 0-2 median), all-play 0-6",
+    "`0.0` M: 4-0 (2-0 H2H, 2-0 median), all-play 6-0",
+    "`-0.7` M 💀: 2-2 (0-2 H2H, 2-0 median), all-play 4-2",
   ]);
 });
 

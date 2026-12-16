@@ -28,6 +28,9 @@ A member runs `/luck` and sees every team, luckiest first:
 - **FR-5**: Teams are listed from luckiest to unluckiest, ties broken by all-play win rate (lower
   first, since a weaker team with the same luck is the more surprising), then roster number.
 - **FR-6**: If no regular season week has finished, the bot says so.
+- **FR-8**: `/median-luck` works the same way, but each week is two games: one against the real opponent
+  and one against that week's median score among teams that played. Beating the median is a win,
+  matching it is a tie. Each row shows the combined record, then the head-to-head and median records.
 - **FR-7**: Uses the same server isolation, error handling and message splitting as the other commands.
 
 ## Success Criteria
@@ -37,5 +40,5 @@ A member runs `/luck` and sees every team, luckiest first:
 
 ## Out of Scope
 
-Median-game leagues get no extra all-play result for the median game, and luck from past seasons is
+Luck from past seasons is
 not shown.

@@ -38,3 +38,25 @@ test("formats records, showing ties only when there are some", () => {
   expect(formatRecord({ wins: 9, losses: 5, ties: 0 })).toBe("9-5");
   expect(formatRecord({ wins: 9, losses: 4, ties: 1 })).toBe("9-4-1");
 });
+
+test("the median game adds a second result each week", () => {
+  const week = [game(1, 1, 120), game(2, 1, 100), game(3, 2, 110), game(4, 2, 90)];
+  const byId = Object.fromEntries(luckTable([week], true).map((row) => [row.rosterId, row]));
+  // The median is 105, so teams 1 and 3 beat it.
+  expect(byId[2]!.median).toEqual({ wins: 0, losses: 1, ties: 0 });
+  expect(byId[3]!.actual).toEqual({ wins: 2, losses: 0, ties: 0 });
+  // Team 3 has a two-thirds all-play rate over two games, so it expects 1.33 wins and has 2.
+  expect(byId[3]!.luck).toBeCloseTo(2 / 3);
+  expect(byId[2]!.luck).toBeCloseTo(-2 / 3);
+});
+
+test("with an odd number of teams, the middle score ties the median", () => {
+  const week = [game(1, 1, 100), game(2, 1, 90), game(3, 2, 80), game(4, 2, 70), game(5, 3, 60), game(6, 3, 50), game(7, 4, 85)];
+  const tied = luckTable([week.filter((team) => team.roster_id !== 7).concat(game(7, 4, 80))], true);
+  expect(tied.find((row) => row.rosterId === 3)!.median).toEqual({ wins: 0, losses: 0, ties: 1 });
+});
+
+test("without the median, the actual record is head-to-head only", () => {
+  const [row] = luckTable([[game(1, 1, 100), game(2, 1, 90)]]);
+  expect(row!.actual).toEqual(row!.headToHead);
+});

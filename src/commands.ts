@@ -21,6 +21,11 @@ export const commandDefinitions = [
   { ...serverOnly, name: "donuts", description: "List every week a team started a player who scored 0" },
   { ...serverOnly, name: "tankathon", description: "Show the projected first round draft order" },
   { ...serverOnly, name: "luck", description: "Compare each team's record with its record against everyone, every week" },
+  {
+    ...serverOnly,
+    name: "median-luck",
+    description: "Like /luck, with a second game each week against the league median",
+  },
   { ...serverOnly, name: "injury-report", description: "List empty slots, byes and injuries in this week's starting lineups" },
 ];
 
@@ -46,7 +51,9 @@ export async function runCommand(command: Command, deps: Deps): Promise<string> 
     case "tankathon":
       return withLeague(command, deps, tankathon);
     case "luck":
-      return withLeague(command, deps, luck);
+      return withLeague(command, deps, (league, sleeper) => luck(league, sleeper, false));
+    case "median-luck":
+      return withLeague(command, deps, (league, sleeper) => luck(league, sleeper, true));
     case "injury-report":
       return withLeague(command, deps, injuryReport);
     default:
@@ -150,7 +157,7 @@ async function tankathon(league: League, sleeper: Sleeper): Promise<string> {
   return lines.join("\n");
 }
 
-async function luck(league: League, sleeper: Sleeper): Promise<string> {
+async function luck(league: League, sleeper: Sleeper, withMedian: boolean): Promise<string> {
   const { playoff_week_start = 0 } = league.settings;
   const completed = lastCompletedWeek(league, await sleeper.nflState());
   const lastWeek = playoff_week_start > 0 ? Math.min(completed, playoff_week_start - 1) : completed;
@@ -162,14 +169,16 @@ async function luck(league: League, sleeper: Sleeper): Promise<string> {
     sleeper.users(league.league_id),
     Promise.all(weeks.map((week) => sleeper.matchups(league.league_id, week))),
   ]);
-  const rows = luckTable(matchups);
+  const rows = luckTable(matchups, withMedian);
   if (rows.length === 0) return `No regular season games of the ${league.season} season have been played yet.`;
 
   const teams = teamNames(rosters, users);
   const span = lastWeek === 1 ? "week 1" : `weeks 1-${lastWeek}`;
   const lines = [
-    `🍀 **${escapeMarkdown(league.name)}: ${league.season} luck** (${span})`,
-    "*Real wins minus the wins expected from playing every team every week.*",
+    `🍀 **${escapeMarkdown(league.name)}: ${league.season} ${withMedian ? "median luck" : "luck"}** (${span})`,
+    withMedian
+      ? "*Two games a week, one against your opponent and one against the league median. Luck is wins minus the wins expected from playing every team every week.*"
+      : "*Real wins minus the wins expected from playing every team every week.*",
     "",
   ];
   rows.forEach((row, index) => {
@@ -177,7 +186,9 @@ async function luck(league: League, sleeper: Sleeper): Promise<string> {
     // Rounding first stops float noise such as -0.00000001 showing as "-0.0".
     const rounded = Math.round(row.luck * 10) / 10 || 0;
     const luck = `${rounded > 0 ? "+" : ""}${rounded.toFixed(1)}`;
-    lines.push(`\`${luck}\` ${teamLabel(teams, row.rosterId)}${icon}: ${formatRecord(row.actual)}, all-play ${formatRecord(row.allPlay)}`);
+    const split = withMedian ? ` (${formatRecord(row.headToHead)} H2H, ${formatRecord(row.median)} median)` : "";
+    const record = `${formatRecord(row.actual)}${split}, all-play ${formatRecord(row.allPlay)}`;
+    lines.push(`\`${luck}\` ${teamLabel(teams, row.rosterId)}${icon}: ${record}`);
   });
   return lines.join("\n");
 }
