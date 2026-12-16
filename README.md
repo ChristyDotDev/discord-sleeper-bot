@@ -6,7 +6,7 @@ A small Discord bot for [Sleeper](https://sleeper.com) fantasy football leagues.
 |---|---|
 | `/link-league <league_id>` | Links the server to a Sleeper league. Needs Manage Server. |
 | `/donuts` | Lists every week a team started a player who scored 0. |
-| `/tankathon` | Shows the projected first round: stage exited, then regular season Max PF. Traded picks show the original owner in brackets. Includes Max PF and the gap to the team before, with live scores during the regular season. |
+| `/tankathon` | Shows the projected first round: stage exited, then regular season Max PF. Traded picks show the original owner in brackets. Includes Max PF and the gap to the team before, with live scores during the regular season. 🔒 marks picks that can no longer move. |
 
 Sleeper gives a league a new ID each season, so run `/link-league` again after it rolls over.
 

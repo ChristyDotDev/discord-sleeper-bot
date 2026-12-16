@@ -129,12 +129,15 @@ async function tankathon(league: League, sleeper: Sleeper): Promise<string> {
   if (source.status !== "complete") {
     lines.push(`*Projection: ${live ? `includes live week ${live} scores` : "the season is still being played"}.*`);
   }
-  lines.push("*Shows the original team's Max PF, and how far it is above the team before it.*", "");
+  lines.push("*Shows the original team's Max PF, and how far it is above the team before it.*");
+  if (slots.some((slot) => slot.locked)) lines.push("*🔒 Locked: results still to come can't move this pick.*");
+  lines.push("");
   slots.forEach((slot, index) => {
     const ownerId = owners.get(slot.rosterId) ?? slot.rosterId;
     const original = ownerId === slot.rosterId ? "" : ` (${teamLabel(teams, slot.rosterId)})`;
     const number = `1.${String(index + 1).padStart(2, "0")}`;
-    lines.push(`\`${number}\` ${teamLabel(teams, ownerId)}${original}${maxPfLabel(slot)}`);
+    const lock = slot.locked ? " 🔒" : "";
+    lines.push(`\`${number}\`${lock} ${teamLabel(teams, ownerId)}${original}${maxPfLabel(slot)}`);
   });
   return lines.join("\n");
 }

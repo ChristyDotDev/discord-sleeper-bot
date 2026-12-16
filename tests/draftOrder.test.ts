@@ -18,6 +18,7 @@ describe("reference league", () => {
       .map(([user]) => rosterOf.get(user));
     expect(actual).toHaveLength(10);
     expect(slotOrder(league, rosters, bracket)).toEqual(actual);
+    expect(rankSlots(league, rosters, bracket).every((slot) => slot.locked)).toBe(true);
   });
 });
 
@@ -71,6 +72,45 @@ test("gaps compare neighbours, and restart at each stage", () => {
   const bracket = [{ r: 1, p: 1, t1: 3, t2: 4, w: 4, l: 3 }];
   const slots = rankSlots(league(), [roster(1, 500), roster(2, 620), roster(3, 900), roster(4, 800)], bracket);
   expect(slots.map(({ rosterId, gap }) => [rosterId, gap])).toEqual([[1, null], [2, 120], [3, null], [4, null]]);
+});
+
+describe("locks", () => {
+  const rosters = [roster(1, 100), roster(2, 200), roster(3, 300), roster(4, 400), roster(5, 500), roster(6, 600)];
+  const locked = (status: string, lastScored: number, bracket: Parameters<typeof rankSlots>[2]) =>
+    rankSlots(league({ status, settings: { playoff_teams: 4, playoff_week_start: 15, last_scored_leg: lastScored } }), rosters, bracket)
+      .filter((slot) => slot.locked)
+      .map((slot) => slot.rosterId);
+  const seeded = [
+    { r: 1, t1: 3, t2: 6, w: null, l: null },
+    { r: 1, t1: 4, t2: 5, w: null, l: null },
+    { r: 2, p: 1, t1: null, t2: null, w: null, l: null },
+    { r: 2, p: 3, t1: null, t2: null, w: null, l: null },
+  ];
+
+  test("nothing is locked while Max PF can still change", () => {
+    expect(locked("in_season", 13, seeded)).toEqual([]);
+  });
+
+  test("teams out of the playoffs lock when the regular season ends", () => {
+    expect(locked("post_season", 14, seeded)).toEqual([1, 2]);
+  });
+
+  test("a round's losers lock once every game in it is decided", () => {
+    const half = [{ ...seeded[0]!, w: 6, l: 3 }, ...seeded.slice(1)];
+    expect(locked("post_season", 15, half)).toEqual([1, 2]);
+    const round = [{ ...seeded[0]!, w: 6, l: 3 }, { ...seeded[1]!, w: 4, l: 5 }, ...seeded.slice(2)];
+    expect(locked("post_season", 15, round)).toEqual([1, 2, 3, 5]);
+  });
+
+  test("placement games don't hold back the finalists", () => {
+    const done = [
+      { ...seeded[0]!, w: 6, l: 3 },
+      { ...seeded[1]!, w: 4, l: 5 },
+      { ...seeded[2]!, t1: 6, t2: 4, w: 6, l: 4 },
+      seeded[3]!,
+    ];
+    expect(locked("post_season", 16, done)).toEqual([1, 2, 3, 5, 4, 6]);
+  });
 });
 
 test("spots an auction from the next draft, or else the latest", () => {

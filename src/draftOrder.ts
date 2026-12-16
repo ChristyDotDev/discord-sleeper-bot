@@ -5,6 +5,8 @@ export interface Slot {
   maxPf: number;
   /** Max PF above the team one slot earlier, or null for the first team in each stage. */
   gap: number | null;
+  /** True once nothing left to play can move this team. */
+  locked: boolean;
 }
 
 export function maxPoints(roster: Roster): number {
@@ -52,6 +54,20 @@ export function rankSlots(league: League, rosters: Roster[], bracket: BracketMat
     const loss = bracket.find((match) => match.l === id && (match.p === undefined || match.p === 1));
     return loss ? loss.r : Number.MAX_SAFE_INTEGER;
   };
+  // A stage's order is settled once every team in it is known, and Max PF is final.
+  const mainBracket = bracket.filter((match) => match.p === undefined || match.p === 1);
+  const decided = (round: number) =>
+    mainBracket.filter((match) => match.r === round).every((match) => typeof match.l === "number");
+  const final = mainBracket.find((match) => match.p === 1);
+  const seasonOver = regularSeasonOver(league);
+  const isLocked = (id: number): boolean => {
+    const at = stage(id);
+    if (!seasonOver) return false;
+    if (at === 0) return true;
+    if (at === Number.MAX_SAFE_INTEGER) return typeof final?.w === "number";
+    return decided(at);
+  };
+
   const ordered = [...rosters].sort(
     (a, b) =>
       stage(a.roster_id) - stage(b.roster_id) ||
@@ -64,7 +80,12 @@ export function rankSlots(league: League, rosters: Roster[], bracket: BracketMat
     // Stage comes before Max PF, so a gap between teams in different stages would mean nothing.
     const comparable = before && stage(before.roster_id) === stage(roster.roster_id);
     const maxPf = maxPoints(roster);
-    return { rosterId: roster.roster_id, maxPf, gap: comparable ? maxPf - maxPoints(before) : null };
+    return {
+      rosterId: roster.roster_id,
+      maxPf,
+      gap: comparable ? maxPf - maxPoints(before) : null,
+      locked: isLocked(roster.roster_id),
+    };
   });
 }
 

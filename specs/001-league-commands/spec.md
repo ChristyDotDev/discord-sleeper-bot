@@ -79,6 +79,9 @@ anyone in it can see the league's "donuts" (starters who scored 0) and projected
   first team in each stage has no gap, because stage outranks Max PF.
 - **FR-20**: During a regular season week, each team's best possible lineup from that week's live scores
   is added to its Max PF, and the reply says so. Playoff places still come from completed weeks.
+- **FR-21**: A pick shows 🔒 once nothing left to play can move it: non-playoff teams once the regular
+  season ends; teams knocked out in a playoff round once every game in that round is decided; the
+  finalists once the final is decided. Placement games do not count.
 
 ## Constraints
 
