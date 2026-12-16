@@ -76,6 +76,18 @@ export interface Matchup {
 export interface Player {
   name: string;
   positions: string[];
+  /** NFL team code, or null for a free agent. */
+  team: string | null;
+  /** Sleeper's injury status, such as "Questionable" or "IR", or null when healthy. */
+  injury: string | null;
+}
+
+export interface Game {
+  week: number;
+  home: string;
+  away: string;
+  /** "pre_game" until kickoff, then "in_game" and "complete". */
+  status: string;
 }
 
 export interface NflState {
@@ -94,15 +106,18 @@ export interface Sleeper {
   matchups(id: string, week: number): Promise<Matchup[]>;
   nflState(): Promise<NflState>;
   players(): Promise<Record<string, Player>>;
+  schedule(season: string): Promise<Game[]>;
 }
 
 const BASE = "https://api.sleeper.app/v1";
-const PLAYER_CACHE_KEY = "sleeper-players-v1";
+/** Not in Sleeper's documented API, so callers must cope without it. */
+const SCHEDULE_BASE = "https://api.sleeper.app/schedule/nfl/regular";
+const PLAYER_CACHE_KEY = "sleeper-players-v2";
 const ONE_DAY_SECONDS = 24 * 60 * 60;
 
 /** Sleeper answers unknown IDs with a 404 or a null body; both become null. */
-async function get<T>(path: string, timeoutMs = 10_000): Promise<T | null> {
-  const response = await fetch(`${BASE}${path}`, { signal: AbortSignal.timeout(timeoutMs) });
+async function get<T>(path: string, timeoutMs = 10_000, base = BASE): Promise<T | null> {
+  const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(timeoutMs) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Sleeper returned ${response.status}`);
   return (await response.json()) as T | null;
@@ -125,6 +140,8 @@ interface RawPlayer {
   first_name?: string;
   last_name?: string;
   fantasy_positions?: string[] | null;
+  team?: string | null;
+  injury_status?: string | null;
 }
 
 async function players(): Promise<Record<string, Player>> {
@@ -140,7 +157,12 @@ async function players(): Promise<Record<string, Player>> {
   const slim: Record<string, Player> = {};
   for (const [id, player] of Object.entries(raw)) {
     const name = player.full_name || `${player.first_name ?? ""} ${player.last_name ?? ""}`.trim() || id;
-    slim[id] = { name, positions: player.fantasy_positions ?? [] };
+    slim[id] = {
+      name,
+      positions: player.fantasy_positions ?? [],
+      team: player.team ?? null,
+      injury: player.injury_status ?? null,
+    };
   }
 
   try {
@@ -165,6 +187,10 @@ export const sleeper: Sleeper = {
     return state;
   },
   players,
+  async schedule(season) {
+    const games = await get<Game[]>(`/${season}`, 10_000, SCHEDULE_BASE);
+    return Array.isArray(games) ? games : [];
+  },
 };
 
 export function teamNames(rosters: Roster[], users: User[]): Map<number, string> {

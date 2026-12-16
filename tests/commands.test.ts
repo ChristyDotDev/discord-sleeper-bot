@@ -15,6 +15,7 @@ test("only /link-league is limited to Manage Server, and all are server-only", (
     ["link-league", "32"],
     ["donuts", false],
     ["tankathon", false],
+    ["injury-report", false],
   ]);
   expect(commandDefinitions.every((c) => c.contexts.length === 1 && c.contexts[0] === 0)).toBe(true);
 });
@@ -31,7 +32,7 @@ test("a bad ID keeps the existing link", async () => {
 test("a league linked in one guild is never used in another", async () => {
   const deps = await setup();
   await run(deps, "link-league", "guild-a", "2026");
-  for (const command of ["donuts", "tankathon"]) {
+  for (const command of ["donuts", "tankathon", "injury-report"]) {
     expect(await run(deps, command, "guild-b")).toContain("No league is linked");
   }
   await run(deps, "link-league", "guild-b", "2024");
@@ -96,11 +97,56 @@ test("/tankathon adds the live week's best lineups to Max PF", async () => {
       week === 14
         ? [{ roster_id: 1, matchup_id: 1, starters: ["low"], starters_points: [5], players_points: { low: 5, high: 20 } }]
         : [],
-    players: async () => ({ low: { name: "Low", positions: ["QB"] }, high: { name: "High", positions: ["QB"] } }),
+    players: async () => ({
+      low: { name: "Low", positions: ["QB"], team: "KC", injury: null },
+      high: { name: "High", positions: ["QB"], team: "KC", injury: null },
+    }),
   });
   await run(deps, "link-league", "guild-a", "2026");
   const text = await run(deps, "tankathon");
   expect(text).toContain("includes live week 14 scores");
   // Team 1 goes from 1502.74 to 1522.74, which moves it behind team 3 on 1514.30.
   expect(text).toMatch(/`1\.01`.* · 1514\.30\n`1\.02`.* · 1522\.74 · \+8\.44/);
+});
+
+test("/injury-report lists problem starters by team, with the slot and reason", async () => {
+  const base = fakeSleeper();
+  const deps = await setup({
+    league: async (id) => {
+      const found = await base.league(id);
+      return found && { ...found, roster_positions: ["QB", "WR", "FLEX", "BN"] };
+    },
+    nflState: async () => ({ season: "2026", season_type: "regular", week: 15 }),
+    matchups: async () => [
+      { roster_id: 2, matchup_id: 1, starters: ["qb", "0", "wr"], starters_points: [] },
+      { roster_id: 1, matchup_id: 1, starters: ["qb", "wr", "rb"], starters_points: [] },
+    ],
+    players: async () => ({
+      qb: { name: "Healthy QB", positions: ["QB"], team: "KC", injury: null },
+      wr: { name: "Bye_WR", positions: ["WR"], team: "MIA", injury: "Questionable" },
+      rb: { name: "Done RB", positions: ["RB"], team: "BUF", injury: "Out" },
+    }),
+    schedule: async () => [
+      { week: 15, home: "KC", away: "BUF", status: "in_game" },
+      { week: 14, home: "MIA", away: "KC", status: "complete" },
+    ],
+  });
+  await run(deps, "link-league", "guild-a", "2026");
+  const text = await run(deps, "injury-report");
+  expect(text).toContain("week 15 injury report");
+  expect(text).toMatch(/\*\*Manager \d+\*\*\n`WR` Bye\\_WR: bye week, questionable\n\n\*\*Manager \d+\*\*\n`WR` empty slot\n`FLEX` Bye\\_WR: bye week, questionable$/);
+  expect(text).not.toContain("Done RB");
+});
+
+test("/injury-report copes without a schedule, and says when all is well", async () => {
+  const deps = await setup({
+    nflState: async () => ({ season: "2026", season_type: "regular", week: 15 }),
+    schedule: async () => {
+      throw new Error("Sleeper returned 404");
+    },
+  });
+  await run(deps, "link-league", "guild-a", "2026");
+  const text = await run(deps, "injury-report");
+  expect(text).toContain("Couldn't load the NFL schedule");
+  expect(text).toContain("Every starting lineup looks good");
 });

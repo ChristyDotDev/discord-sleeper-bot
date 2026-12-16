@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { bestLineupPoints, liveWeek } from "../src/livePoints.js";
 import { league } from "./helpers.js";
 
-const player = (...positions: string[]) => ({ name: "", positions });
+const player = (...positions: string[]) => ({ name: "", positions, team: null, injury: null });
 
 test("uses the best bench players and respects positions", () => {
   const players = { qb1: player("QB"), qb2: player("QB"), rb: player("RB"), wr: player("WR") };

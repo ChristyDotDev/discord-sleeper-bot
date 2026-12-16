@@ -2,6 +2,7 @@ import type { LeagueStore } from "./db.js";
 import { escapeMarkdown } from "./discord.js";
 import { findDonuts, lastCompletedWeek } from "./donuts.js";
 import { firstRoundOwners, isAuction, maxPoints, rankSlots, type Slot } from "./draftOrder.js";
+import { findLineupProblems, reportWeek, scheduleFor, type Schedule } from "./injuryReport.js";
 import { addLivePoints, liveWeek } from "./livePoints.js";
 import { teamNames, type League, type Roster, type Sleeper } from "./sleeper.js";
 
@@ -18,6 +19,7 @@ export const commandDefinitions = [
   },
   { ...serverOnly, name: "donuts", description: "List every week a team started a player who scored 0" },
   { ...serverOnly, name: "tankathon", description: "Show the projected first round draft order" },
+  { ...serverOnly, name: "injury-report", description: "List empty slots, byes and injuries in this week's starting lineups" },
 ];
 
 export interface Deps {
@@ -41,6 +43,8 @@ export async function runCommand(command: Command, deps: Deps): Promise<string> 
       return withLeague(command, deps, donuts);
     case "tankathon":
       return withLeague(command, deps, tankathon);
+    case "injury-report":
+      return withLeague(command, deps, injuryReport);
     default:
       return "I don't know that command.";
   }
@@ -140,6 +144,46 @@ async function tankathon(league: League, sleeper: Sleeper): Promise<string> {
     lines.push(`\`${number}\`${lock} ${teamLabel(teams, ownerId)}${original}${maxPfLabel(slot)}`);
   });
   return lines.join("\n");
+}
+
+async function injuryReport(league: League, sleeper: Sleeper): Promise<string> {
+  const week = reportWeek(league, await sleeper.nflState());
+  if (!week) return `The ${league.season} season isn't being played right now, so there are no lineups to check.`;
+
+  const [matchups, rosters, users, players, schedule] = await Promise.all([
+    sleeper.matchups(league.league_id, week),
+    sleeper.rosters(league.league_id),
+    sleeper.users(league.league_id),
+    sleeper.players(),
+    loadSchedule(sleeper, league.season, week),
+  ]);
+  const problems = findLineupProblems(matchups, league.roster_positions ?? [], players, schedule);
+  const lines = [`🚑 **${escapeMarkdown(league.name)}: week ${week} injury report**`];
+  lines.push(
+    schedule
+      ? "*Players whose games have started are left out.*"
+      : "*Couldn't load the NFL schedule, so bye weeks and games already started weren't checked.*",
+  );
+  if (problems.length === 0) return [...lines, "", `Every starting lineup looks good for week ${week}.`].join("\n");
+
+  const teams = teamNames(rosters, users);
+  for (const rosterId of new Set(problems.map((problem) => problem.rosterId))) {
+    lines.push("", `**${teamLabel(teams, rosterId)}**`);
+    for (const problem of problems.filter((p) => p.rosterId === rosterId)) {
+      const who = problem.playerId ? `${escapeMarkdown(players[problem.playerId]?.name ?? problem.playerId)}: ` : "";
+      lines.push(`\`${problem.slot}\` ${who}${problem.reason}`);
+    }
+  }
+  return lines.join("\n");
+}
+
+async function loadSchedule(sleeper: Sleeper, season: string, week: number): Promise<Schedule | null> {
+  try {
+    const games = await sleeper.schedule(season);
+    return games.some((game) => game.week === week) ? scheduleFor(games, week) : null;
+  } catch {
+    return null;
+  }
 }
 
 async function withLiveWeek(league: League, rosters: Roster[], week: number, sleeper: Sleeper): Promise<Roster[]> {
