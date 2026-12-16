@@ -15,6 +15,7 @@ test("only /link-league is limited to Manage Server, and all are server-only", (
     ["link-league", "32"],
     ["donuts", false],
     ["tankathon", false],
+    ["luck", false],
     ["injury-report", false],
   ]);
   expect(commandDefinitions.every((c) => c.contexts.length === 1 && c.contexts[0] === 0)).toBe(true);
@@ -32,7 +33,7 @@ test("a bad ID keeps the existing link", async () => {
 test("a league linked in one guild is never used in another", async () => {
   const deps = await setup();
   await run(deps, "link-league", "guild-a", "2026");
-  for (const command of ["donuts", "tankathon", "injury-report"]) {
+  for (const command of ["donuts", "tankathon", "luck", "injury-report"]) {
     expect(await run(deps, command, "guild-b")).toContain("No league is linked");
   }
   await run(deps, "link-league", "guild-b", "2024");
@@ -149,4 +150,37 @@ test("/injury-report copes without a schedule, and says when all is well", async
   const text = await run(deps, "injury-report");
   expect(text).toContain("Couldn't load the NFL schedule");
   expect(text).toContain("Every starting lineup looks good");
+});
+
+test("/luck ranks teams over completed regular season weeks only", async () => {
+  const asked: number[] = [];
+  const game = (roster_id: number, matchup_id: number, points: number) => ({ roster_id, matchup_id, points, starters: [], starters_points: [] });
+  const deps = await setup({
+    nflState: async () => ({ season: "2026", season_type: "regular", week: 16 }),
+    league: async (id) => {
+      const found = await fakeSleeper().league(id);
+      return found && { ...found, status: "post_season", settings: { ...found.settings, last_scored_leg: 15, playoff_week_start: 3 } };
+    },
+    matchups: async (_id, week) => {
+      asked.push(week);
+      return [game(1, 1, 100), game(2, 1, 90), game(3, 2, 80), game(4, 2, 70)];
+    },
+  });
+  await run(deps, "link-league", "guild-a", "2026");
+  const text = await run(deps, "luck");
+  expect(asked.sort()).toEqual([1, 2]);
+  expect(text).toContain("2026 luck** (weeks 1-2)");
+  const rows = text.split("\n").filter((line) => line.startsWith("`"));
+  expect(rows.map((line) => line.replace(/Manager \d+/, "M"))).toEqual([
+    "`+1.3` M 🍀: 2-0, all-play 2-4",
+    "`0.0` M: 0-2, all-play 0-6",
+    "`0.0` M: 2-0, all-play 6-0",
+    "`-1.3` M 💀: 0-2, all-play 4-2",
+  ]);
+});
+
+test("/luck says so before any week has finished", async () => {
+  const deps = await setup({ nflState: async () => ({ season: "2026", season_type: "regular", week: 1 }) });
+  await run(deps, "link-league", "guild-a", "2026");
+  expect(await run(deps, "luck")).toContain("No regular season weeks");
 });

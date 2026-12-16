@@ -67,6 +67,8 @@ export interface TradedPick {
 export interface Matchup {
   roster_id: number;
   matchup_id: number | null;
+  /** The team's score for the week. */
+  points?: number | null;
   starters: string[] | null;
   starters_points: (number | null)[] | null;
   /** Scores for the whole roster, bench included. */
